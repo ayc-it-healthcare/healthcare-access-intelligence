@@ -1,0 +1,181 @@
+{
+    "timestamp": "2026-11-17T19:39:55.406032+00:00Z",
+    "overall_status": "PASS",
+    "datasets_evaluated": {
+        "std_BCD_HPSA_FCT_DET_PC.csv": {
+            "status": "PASS",
+            "total_records_count": 81033,
+            "unique_designation_count": 17924,
+            "warnings": [],
+            "missingness_profile": {
+                "PC MCTA Score": "56.38%",
+                "HPSA Degree of Shortage": "8.89%",
+                "Withdrawn Date": "40.11%",
+                "HPSA FTE": "8.71%",
+                "HPSA Designation Population": "2.0%",
+                "% of Population Below 100% Poverty": "22.43%",
+                "HPSA Formal Ratio": "20.69%",
+                "HPSA Population Type": "9.83%",
+                "Rural Status": "30.72%",
+                "Longitude": "90.21%",
+                "Latitude": "90.21%",
+                "BHCMIS Organization Identification Number": "97.86%",
+                "Common Postal Code": "90.61%",
+                "HPSA Address": "90.67%",
+                "HPSA City": "90.6%",
+                "HPSA Component Source Identification Number": "90.17%",
+                "HPSA Component State Abbreviation": "9.83%",
+                "HPSA Estimated Served Population": "9.97%",
+                "HPSA Estimated Underserved Population": "9.98%",
+                "HPSA Population Type Code": "10.27%",
+                "HPSA Postal Code": "90.61%",
+                "HPSA Provider Ratio Goal": "8.53%",
+                "HPSA Resident Civilian Population": "72.92%",
+                "HPSA Shortage": "26.6%",
+                "HPSA Withdrawn Date String": "40.11%",
+                "Provider Type": "9.83%",
+                "Rural Status Code": "30.72%",
+                "U.S. - Mexico Border 100 Kilometer Indicator": "0.04%"
+            }
+        },
+        "std_BCD_HPSA_FCT_DET_DH.csv": {
+            "status": "PASS",
+            "total_records_count": 47645,
+            "unique_designation_count": 13426,
+            "warnings": [],
+            "missingness_profile": {
+                "HPSA Degree of Shortage": "13.76%",
+                "Withdrawn Date": "51.47%",
+                "HPSA FTE": "14.06%",
+                "HPSA Designation Population": "1.99%",
+                "% of Population Below 100% Poverty": "26.44%",
+                "HPSA Formal Ratio": "28.59%",
+                "HPSA Population Type": "15.19%",
+                "Rural Status": "3.23%",
+                "Longitude": "84.82%",
+                "Latitude": "84.82%",
+                "BHCMIS Organization Identification Number": "96.35%",
+                "Common Postal Code": "85.01%",
+                "HPSA Address": "85.11%",
+                "HPSA City": "85.0%",
+                "HPSA Component Source Identification Number": "84.81%",
+                "HPSA Component State Abbreviation": "15.19%",
+                "HPSA Estimated Served Population": "15.75%",
+                "HPSA Estimated Underserved Population": "15.76%",
+                "HPSA Population Type Code": "15.69%",
+                "HPSA Postal Code": "85.01%",
+                "HPSA Provider Ratio Goal": "13.47%",
+                "HPSA Resident Civilian Population": "85.84%",
+                "HPSA Shortage": "21.7%",
+                "HPSA Withdrawn Date String": "51.47%",
+                "Provider Type": "15.19%",
+                "Rural Status Code": "3.25%",
+                "U.S. - Mexico Border 100 Kilometer Indicator": "0.03%"
+            }
+        },
+        "std_BCD_HPSA_FCT_DET_MH.csv": {
+            "status": "PASS",
+            "total_records_count": 42213,
+            "unique_designation_count": 11589,
+            "warnings": [],
+            "missingness_profile": {
+                "HPSA Degree of Shortage": "16.62%",
+                "Withdrawn Date": "56.28%",
+                "HPSA FTE": "17.73%",
+                "HPSA Designation Population": "3.25%",
+                "% of Population Below 100% Poverty": "26.14%",
+                "HPSA Formal Ratio": "45.05%",
+                "HPSA Population Type": "18.44%",
+                "Rural Status": "2.98%",
+                "Longitude": "81.56%",
+                "Latitude": "81.56%",
+                "BHCMIS Organization Identification Number": "95.89%",
+                "Common Postal Code": "82.17%",
+                "HPSA Address": "82.29%",
+                "HPSA City": "82.16%",
+                "HPSA Component Source Identification Number": "81.56%",
+                "HPSA Component State Abbreviation": "18.44%",
+                "HPSA Estimated Served Population": "26.06%",
+                "HPSA Estimated Underserved Population": "26.06%",
+                "HPSA Population Type Code": "18.44%",
+                "HPSA Postal Code": "82.17%",
+                "HPSA Provider Ratio Goal": "23.08%",
+                "HPSA Resident Civilian Population": "91.55%",
+                "HPSA Shortage": "19.02%",
+                "HPSA Withdrawn Date String": "56.28%",
+                "Provider Type": "26.01%",
+                "Rural Status Code": "3.01%",
+                "U.S. - Mexico Border 100 Kilometer Indicator": "0.03%"
+            }
+        },
+        "std_SDMS_AUTO_HPSA_SITE_PC.csv": {
+            "status": "WARNING",
+            "total_records_count": 20630,
+            "unique_designation_count": 0,
+            "warnings": [
+                "Missing semantic structural hooks: ['std_designation_id', 'std_state_postal', 'std_county_name']"
+            ],
+            "missingness_profile": {
+                "BHCMIS Organization Identification Number": "20.38%",
+                "Auto-HPSA Facility Site Address": "0.8%",
+                "Auto-HPSA Facility Site City": "0.53%",
+                "Auto-HPSA Facility Site State": "0.52%",
+                "Auto-HPSA Facility Site Postal Code": "0.57%"
+            }
+        },
+        "std_SDMS_AUTO_HPSA_SITE_DH.csv": {
+            "status": "WARNING",
+            "total_records_count": 20627,
+            "unique_designation_count": 0,
+            "warnings": [
+                "Missing semantic structural hooks: ['std_designation_id', 'std_state_postal', 'std_county_name']"
+            ],
+            "missingness_profile": {
+                "BHCMIS Organization Identification Number": "20.39%",
+                "Auto-HPSA Facility Site Address": "0.29%",
+                "Auto-HPSA Facility Site City": "0.01%",
+                "Auto-HPSA Facility Site Postal Code": "0.05%"
+            }
+        },
+        "std_SDMS_AUTO_HPSA_SITE_MH.csv": {
+            "status": "WARNING",
+            "total_records_count": 20626,
+            "unique_designation_count": 0,
+            "warnings": [
+                "Missing semantic structural hooks: ['std_designation_id', 'std_state_postal', 'std_county_name']"
+            ],
+            "missingness_profile": {
+                "BHCMIS Organization Identification Number": "20.39%",
+                "Auto-HPSA Facility Site Address": "0.29%",
+                "Auto-HPSA Facility Site City": "0.01%",
+                "Auto-HPSA Facility Site Postal Code": "0.05%"
+            }
+        },
+        "std_MUA_DET.csv": {
+            "status": "PASS",
+            "total_records_count": 20153,
+            "unique_designation_count": 4920,
+            "warnings": [],
+            "missingness_profile": {
+                "Medically Underserved Area/Population (MUA/P) Withdrawal Date": "89.85%",
+                "Medically Underserved Area/Population (MUA/P) Withdrawal Date in Text Format": "89.85%",
+                "MUA/P Population Type Code": "0.01%",
+                "County Subdivision Name": "83.87%",
+                "County Subdivision FIPS Code": "83.87%",
+                "U.S. - Mexico Border County Indicator": "0.68%",
+                "Percent of Population with Incomes at or Below 100 Percent of the U.S. Federal Poverty Level": "76.54%",
+                "Percent of Population with Incomes at or Below 100 Percent of the U.S. Federal Poverty Level Index of Medical Underservice Score": "76.54%",
+                "Percentage of Population Age 65 and Over": "76.54%",
+                "Percentage of Population Age 65 and Over IMU Score": "76.54%",
+                "Infant Mortality Rate": "76.54%",
+                "Infant Mortality Rate IMU Score": "76.54%",
+                "Designation Population in a Medically Underserved Area/Population (MUA/P)": "72.81%",
+                "Medically Underserved Area/Population (MUA/P) Total Resident Civilian Population": "85.41%",
+                "Providers per 1000 Population": "76.54%",
+                "Ratio of Providers per 1000 Population": "76.54%",
+                "Ratio of Providers per 1000 Population IMU Score": "76.54%",
+                "Common County Name": "0.68%"
+            }
+        }
+    }
+}

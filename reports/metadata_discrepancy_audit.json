@@ -1,0 +1,219 @@
+{
+    "BCD_HPSA_FCT_DET_PC.csv": {
+        "metadata_source": "HPSA_DATAMART_METADATA (1).XLSX",
+        "total_expected_columns": 100,
+        "total_actual_columns": 66,
+        "missing_columns_count": 100,
+        "extra_columns_count": 66,
+        "missing_columns_sample": [
+            "ALT_CONTACT_EMAIL",
+            "ALT_CONTACT_FAX_NUM",
+            "ALT_CONTACT_NM",
+            "ALT_CONTACT_PHONE_NUM",
+            "APPOINT_PHONE_NUM",
+            "ARRA_DESC",
+            "BOP_DESC",
+            "BPHC_SITE_NUM",
+            "CITY_STATE_ABBR",
+            "CONG_DIST_NM"
+        ],
+        "extra_columns_sample": [
+            "% OF POPULATION BELOW 100% POVERTY",
+            "BHCMIS ORGANIZATION IDENTIFICATION NUMBER",
+            "BREAK IN DESIGNATION",
+            "COMMON COUNTY NAME",
+            "COMMON POSTAL CODE",
+            "COMMON REGION NAME",
+            "COMMON STATE ABBREVIATION",
+            "COMMON STATE COUNTY FIPS CODE",
+            "COMMON STATE FIPS CODE",
+            "COMMON STATE NAME"
+        ]
+    },
+    "BCD_HPSA_FCT_DET_DH.xlsx": {
+        "metadata_source": "HPSA_DATAMART_METADATA (1).XLSX",
+        "total_expected_columns": 100,
+        "total_actual_columns": 64,
+        "missing_columns_count": 100,
+        "extra_columns_count": 64,
+        "missing_columns_sample": [
+            "ALT_CONTACT_EMAIL",
+            "ALT_CONTACT_FAX_NUM",
+            "ALT_CONTACT_NM",
+            "ALT_CONTACT_PHONE_NUM",
+            "APPOINT_PHONE_NUM",
+            "ARRA_DESC",
+            "BOP_DESC",
+            "BPHC_SITE_NUM",
+            "CITY_STATE_ABBR",
+            "CONG_DIST_NM"
+        ],
+        "extra_columns_sample": [
+            "% OF POPULATION BELOW 100% POVERTY",
+            "BHCMIS ORGANIZATION IDENTIFICATION NUMBER",
+            "BREAK IN DESIGNATION",
+            "COMMON COUNTY NAME",
+            "COMMON POSTAL CODE",
+            "COMMON REGION NAME",
+            "COMMON STATE ABBREVIATION",
+            "COMMON STATE COUNTY FIPS CODE",
+            "COMMON STATE FIPS CODE",
+            "COMMON STATE NAME"
+        ]
+    },
+    "BCD_HPSA_FCT_DET_MH.csv": {
+        "metadata_source": "HPSA_DATAMART_METADATA (1).XLSX",
+        "total_expected_columns": 100,
+        "total_actual_columns": 65,
+        "missing_columns_count": 100,
+        "extra_columns_count": 65,
+        "missing_columns_sample": [
+            "ALT_CONTACT_EMAIL",
+            "ALT_CONTACT_FAX_NUM",
+            "ALT_CONTACT_NM",
+            "ALT_CONTACT_PHONE_NUM",
+            "APPOINT_PHONE_NUM",
+            "ARRA_DESC",
+            "BOP_DESC",
+            "BPHC_SITE_NUM",
+            "CITY_STATE_ABBR",
+            "CONG_DIST_NM"
+        ],
+        "extra_columns_sample": [
+            "% OF POPULATION BELOW 100% POVERTY",
+            "BHCMIS ORGANIZATION IDENTIFICATION NUMBER",
+            "BREAK IN DESIGNATION",
+            "COMMON COUNTY NAME",
+            "COMMON POSTAL CODE",
+            "COMMON REGION NAME",
+            "COMMON STATE ABBREVIATION",
+            "COMMON STATE COUNTY FIPS CODE",
+            "COMMON STATE FIPS CODE",
+            "COMMON STATE NAME"
+        ]
+    },
+    "MUA_DET.csv": {
+        "metadata_source": "MUA_DATAMART_METADATA.XLSX",
+        "total_expected_columns": 157,
+        "total_actual_columns": 63,
+        "missing_columns_count": 157,
+        "extra_columns_count": 63,
+        "missing_columns_sample": [
+            "ATTRDEF",
+            "ATTRLABL",
+            "ATTRUFN",
+            "BREAK_DESIGNATION_IND",
+            "BRKDGNIND",
+            "BUSINESS_NM",
+            "CENSUS_TRACT",
+            "CENSUS_TRACT_CD",
+            "CENSUS_TRACT_ID",
+            "CMN_ARC_IND"
+        ],
+        "extra_columns_sample": [
+            "BREAK IN DESIGNATION",
+            "CENSUS TRACT",
+            "COMMON COUNTY NAME",
+            "COMMON REGION CODE",
+            "COMMON REGION NAME",
+            "COMMON STATE ABBREVIATION",
+            "COMMON STATE COUNTY FIPS CODE",
+            "COMMON STATE FIPS CODE",
+            "COMMON STATE NAME",
+            "COMPLETE COUNTY NAME"
+        ]
+    },
+    "SDMS_AUTO_HPSA_SITE_PC.csv": {
+        "metadata_source": "DD_AUTO_HPSA_SITE_METADATA.XLSX",
+        "total_expected_columns": 13,
+        "total_actual_columns": 14,
+        "missing_columns_count": 13,
+        "extra_columns_count": 14,
+        "missing_columns_sample": [
+            "AUTO_HPSA_SITE_ADDRESS",
+            "AUTO_HPSA_SITE_CITY",
+            "AUTO_HPSA_SITE_NM",
+            "AUTO_HPSA_SITE_SOURCE_ID",
+            "AUTO_HPSA_SITE_SOURCE_TYP",
+            "AUTO_HPSA_SITE_STATE",
+            "AUTO_HPSA_SITE_ZIP",
+            "AUTO_HPSA_SRC_CREATE_DT_TXT",
+            "AUTO_HPSA_SRC_LAST_REV_DT_TXT",
+            "BHCMISID"
+        ],
+        "extra_columns_sample": [
+            "AUTO-HPSA FACILITY SITE ADDRESS",
+            "AUTO-HPSA FACILITY SITE CITY",
+            "AUTO-HPSA FACILITY SITE NAME",
+            "AUTO-HPSA FACILITY SITE POSTAL CODE",
+            "AUTO-HPSA FACILITY SITE SOURCE IDENTIFICATION NUMBER",
+            "AUTO-HPSA FACILITY SITE STATE",
+            "AUTO-HPSA FACILITY SOURCE CREATE DATE TEXT",
+            "AUTO-HPSA FACILITY SOURCE LAST REVIEW DATE TEXT",
+            "BHCMIS ORGANIZATION IDENTIFICATION NUMBER",
+            "DATA WAREHOUSE RECORD CREATE DATE TEXT"
+        ]
+    },
+    "SDMS_AUTO_HPSA_SITE_DH.csv": {
+        "metadata_source": "DD_AUTO_HPSA_SITE_METADATA.XLSX",
+        "total_expected_columns": 13,
+        "total_actual_columns": 14,
+        "missing_columns_count": 13,
+        "extra_columns_count": 14,
+        "missing_columns_sample": [
+            "AUTO_HPSA_SITE_ADDRESS",
+            "AUTO_HPSA_SITE_CITY",
+            "AUTO_HPSA_SITE_NM",
+            "AUTO_HPSA_SITE_SOURCE_ID",
+            "AUTO_HPSA_SITE_SOURCE_TYP",
+            "AUTO_HPSA_SITE_STATE",
+            "AUTO_HPSA_SITE_ZIP",
+            "AUTO_HPSA_SRC_CREATE_DT_TXT",
+            "AUTO_HPSA_SRC_LAST_REV_DT_TXT",
+            "BHCMISID"
+        ],
+        "extra_columns_sample": [
+            "AUTO-HPSA FACILITY SITE ADDRESS",
+            "AUTO-HPSA FACILITY SITE CITY",
+            "AUTO-HPSA FACILITY SITE NAME",
+            "AUTO-HPSA FACILITY SITE POSTAL CODE",
+            "AUTO-HPSA FACILITY SITE SOURCE IDENTIFICATION NUMBER",
+            "AUTO-HPSA FACILITY SITE STATE",
+            "AUTO-HPSA FACILITY SOURCE CREATE DATE TEXT",
+            "AUTO-HPSA FACILITY SOURCE LAST REVIEW DATE TEXT",
+            "BHCMIS ORGANIZATION IDENTIFICATION NUMBER",
+            "DATA WAREHOUSE RECORD CREATE DATE TEXT"
+        ]
+    },
+    "SDMS_AUTO_HPSA_SITE_MH.csv": {
+        "metadata_source": "DD_AUTO_HPSA_SITE_METADATA.XLSX",
+        "total_expected_columns": 13,
+        "total_actual_columns": 14,
+        "missing_columns_count": 13,
+        "extra_columns_count": 14,
+        "missing_columns_sample": [
+            "AUTO_HPSA_SITE_ADDRESS",
+            "AUTO_HPSA_SITE_CITY",
+            "AUTO_HPSA_SITE_NM",
+            "AUTO_HPSA_SITE_SOURCE_ID",
+            "AUTO_HPSA_SITE_SOURCE_TYP",
+            "AUTO_HPSA_SITE_STATE",
+            "AUTO_HPSA_SITE_ZIP",
+            "AUTO_HPSA_SRC_CREATE_DT_TXT",
+            "AUTO_HPSA_SRC_LAST_REV_DT_TXT",
+            "BHCMISID"
+        ],
+        "extra_columns_sample": [
+            "AUTO-HPSA FACILITY SITE ADDRESS",
+            "AUTO-HPSA FACILITY SITE CITY",
+            "AUTO-HPSA FACILITY SITE NAME",
+            "AUTO-HPSA FACILITY SITE POSTAL CODE",
+            "AUTO-HPSA FACILITY SITE SOURCE IDENTIFICATION NUMBER",
+            "AUTO-HPSA FACILITY SITE STATE",
+            "AUTO-HPSA FACILITY SOURCE CREATE DATE TEXT",
+            "AUTO-HPSA FACILITY SOURCE LAST REVIEW DATE TEXT",
+            "BHCMIS ORGANIZATION IDENTIFICATION NUMBER",
+            "DATA WAREHOUSE RECORD CREATE DATE TEXT"
+        ]
+    }
+}

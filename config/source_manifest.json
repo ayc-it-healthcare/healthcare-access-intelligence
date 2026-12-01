@@ -1,0 +1,61 @@
+{
+    "last_updated": "2026-11-17T19:39:36.669816Z",
+    "files": {
+        "BCD_HPSA_FCT_DET_PC.csv": {
+            "sha256": "558641a98a16de13b6348c9d8729892b5b2538297f17209088f083f3a4bb425c",
+            "size_bytes": 49341283,
+            "category": "hpsa",
+            "discipline": "PC",
+            "last_checked": "2026-11-17T19:38:39.100791Z",
+            "status": "standardized"
+        },
+        "BCD_HPSA_FCT_DET_DH.xlsx": {
+            "sha256": "7ce25300ce823433b551eb7424a618b11618e70c256c75f430778578a624363d",
+            "size_bytes": 11896625,
+            "category": "hpsa",
+            "discipline": "DH",
+            "last_checked": "2026-11-17T19:39:22.476618Z",
+            "status": "standardized"
+        },
+        "BCD_HPSA_FCT_DET_MH.csv": {
+            "sha256": "6637969cc9697e955e4232e535b024b1cfe075fe7bbb6215ea03bc9954e99f1b",
+            "size_bytes": 25672626,
+            "category": "hpsa",
+            "discipline": "MH",
+            "last_checked": "2026-11-17T19:39:27.749003Z",
+            "status": "standardized"
+        },
+        "SDMS_AUTO_HPSA_SITE_PC.csv": {
+            "sha256": "ced2a1206518c4cf96846d85af8c500c4ddade880aa3ef9ffe650e1884ff7eb9",
+            "size_bytes": 4525882,
+            "category": "hpsa",
+            "discipline": "PC",
+            "last_checked": "2026-11-17T19:39:30.836860Z",
+            "status": "standardized"
+        },
+        "SDMS_AUTO_HPSA_SITE_DH.csv": {
+            "sha256": "2baf105256d250b286985e65332b925c1dc861313579b3db101612ecc5d92512",
+            "size_bytes": 4528999,
+            "category": "hpsa",
+            "discipline": "DH",
+            "last_checked": "2026-11-17T19:39:32.751655Z",
+            "status": "standardized"
+        },
+        "SDMS_AUTO_HPSA_SITE_MH.csv": {
+            "sha256": "6c7e96f9a2b6cec4b643f2881bec8552b605df20ff2429527e5ac2700432c00b",
+            "size_bytes": 4528813,
+            "category": "hpsa",
+            "discipline": "MH",
+            "last_checked": "2026-11-17T19:39:34.461377Z",
+            "status": "standardized"
+        },
+        "MUA_DET.csv": {
+            "sha256": "bb4c210109ffc91a7d6154f0d0459a46a21d1e27c92eb31e8aff4b7548906eb3",
+            "size_bytes": 8818611,
+            "category": "muap",
+            "discipline": "MUA_P",
+            "last_checked": "2026-11-17T19:39:36.669816Z",
+            "status": "standardized"
+        }
+    }
+}
