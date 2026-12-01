@@ -1,0 +1,47 @@
+[cdph_facilities]
+url = "https://data.chhs.ca.gov/dataset/3b5b80e8-6b8d-4715-b3c0-2699af6e72e5/resource/f0ae5731-fef8-417f-839d-54a0ed3a126e/download/health_facility_locations.csv"
+filename = "health_facility_locations.csv"
+
+[cdc_places_scripted]
+url = "https://data.cdc.gov/api/v3/views/i46a-9kgh/export.csv?accessType=DOWNLOAD"
+filename = "rows.csv"
+
+[census_tiger_county_2026]
+url = "https://www2.census.gov/geo/tiger/TIGER2026/COUNTY/tl_2026_us_county.zip"
+filename = "tl_2026_us_county.zip"
+
+[hrsa_hpsa_primary_care]
+url = "https://data.hrsa.gov/DataDownload/DD_Files/HPSA_PLYPC_SHP.zip"
+filename = "HPSA_PLYPC_SHP.zip"
+
+[hrsa_hpsa_dental]
+url = "https://data.hrsa.gov/DataDownload/DD_Files/HPSA_PLYDH_SHP.zip"
+filename = "HPSA_PLYDH_SHP.zip"
+
+[hrsa_health_center_sites]
+url = "https://data.hrsa.gov/DataDownload/DD_Files/Health_Center_Service_Delivery_and_LookAlike_Sites.csv"
+filename = "Health_Center_Service_Delivery_and_LookAlike_Sites.csv"
+
+[hrsa_hpsa_mental_health]
+type = "arcgis"
+url = "https://gisportal.hrsa.gov/server/rest/services/HealthCareShortage/HealthCareShortage/MapServer/7/query"
+
+[hrsa_muap]
+type = "arcgis"
+url = "https://gisportal.hrsa.gov/server/rest/services/Shortage/MedicallyUnderservedAreas_FS/MapServer/0/query"
+
+[hrsa_hpsa_primary_care_details]
+url = "https://data.hrsa.gov/DataDownload/DD_Files/BCD_HPSA_FCT_DET_PC.csv"
+filename = "BCD_HPSA_FCT_DET_PC.csv"
+
+[hrsa_hpsa_dental_details]
+url = "https://data.hrsa.gov/DataDownload/DD_Files/BCD_HPSA_FCT_DET_DH.csv"
+filename = "BCD_HPSA_FCT_DET_DH.csv"
+
+[hrsa_muap_details]
+url = "https://data.hrsa.gov/DataDownload/DD_Files/MUA_DET.csv"
+filename = "MUA_DET.csv"
+
+[census_tiger_tract_2026_ca]
+url = "https://www2.census.gov/geo/tiger/TIGER2026/TRACT/tl_2026_06_tract.zip"
+filename = "tl_2026_06_tract.zip"
