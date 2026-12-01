@@ -1,0 +1,57 @@
+# Week 2 — Database Implementation and Integration Recommendations
+
+**Project:** AYC IT Healthcare — Healthcare Access Intelligence Platform  
+**Role:** Database and Business Intelligence Engineer  
+**Prepared:** November 25, 2026  
+**Status:** Preliminary local implementation; recommendations for the next stage
+
+## 1. Current Implementation
+
+I continued working on the local PostgreSQL database, `ayc_healthcare_access`, and added CDC PLACES community health data alongside the CDPH healthcare facility data from Week 1. The main tables now contain **14,921 CDPH facility records** and **362,792 CDC PLACES records**. The CDC PLACES data covers **9,070 Census tracts, 58 California counties, and 40 health measures**. I registered the two datasets separately in `data_sources` so that each record can be traced back to its source.
+
+I kept the imported data in staging tables and transferred the fields needed for analysis into the main tables. For CDC PLACES, I checked geographic identifiers, duplicate records, numeric prevalence values, and confidence intervals before and after loading the data. These checks passed, including the check that no combination of Census tract, measure, year, and estimate type was duplicated in the imported file. I tested **11 SQL queries** and expanded the Power BI dashboard to show facility locations alongside community health indicators. The dashboard currently uses facility data from PostgreSQL and the CDC PLACES CSV imported into Power BI, rather than pulling both datasets from PostgreSQL.
+
+The `geographic_areas` and `hrsa_shortage_areas` tables have been created but are still empty. I think it makes sense to keep them in the preliminary schema until the geographic reference files and structure of the HRSA data have been confirmed, rather than filling them with assumptions.
+
+## 2. Database and Data Loading Recommendations
+
+**Keep raw and processed data separate.** I'd recommend continuing to use staging tables for each imported dataset rather than loading source files directly into the analytical tables. This makes it easier to compare processed records with the original values, check missing information, and trace any errors back to their source. For future CSV handoffs, consistent column names, date formats, and data types would reduce the amount of cleaning needed before loading the files.
+
+**Keep identifiers as text and document reporting periods.** Fields such as `FACID`, county FIPS codes, and Census tract GEOIDs should remain as text so that leading zeros are not lost. It's important to distinguish a dataset's release year from the years its values represent. For example, our CDC PLACES file is from the **2025 release**, but its health measures use observation years **2022 and 2023**. Before connecting CDC PLACES records with TIGER/Line geographic boundaries, we should confirm that their Census tract identifiers and boundary vintages are compatible. (By boundary vintage, I mean the version or year of the geographic boundaries used, which may differ from the dataset's release year.)
+
+**Make data validation repeatable.** The checks worked for this version of the data, but I ran them manually. For future updates, I'd recommend saving checks for missing identifiers, duplicate records, unexpected categories, percentages outside the 0–100 range, and confidence intervals that are missing or inconsistent with the estimates. These could be kept as reusable SQL queries or added to an ingestion script. Future loads should check whether records already exist using the source, release year, Census tract, measure, observation year, and estimate type, rather than assuming the destination table is empty. This would help prevent duplicate records when updated files are imported.
+
+## 3. Facility Counting and Status Definitions
+
+I verified that all **14,921 CDPH records have unique, non-null FACIDs**. Of those records, **12,715** are marked as main facilities (`ISFACMAIN = Y`) and **2,206** are marked as non-main. This helps answer the facility-counting questions Wenfei brought up from the Healthcare Research team. I recommend continuing to report both the total number of FACIDs and the number of main facilities, since those counts represent different things and shouldn't be used interchangeably.
+
+I added `is_open`, `license_active`, and `certified_only` as separate fields so we can distinguish whether a facility is open from whether it has an active license or certification. All **14,921** records are marked OPEN, **13,225** have an ACTIVE license status, and **1,109** are classified as certified-only. In the team's **Technical Dependencies & Open Issues Log Tracker**, issue **N-13** asks whether certified-only facilities should be included when counting active facilities. The tracker proposes including open certified-only facilities, but the issue is still marked as open. I will wait for Research and the department lead to confirm the definition before finalizing the active-facility count.
+
+The tracker mentions **587 records** in the remaining licensing categories: **583** are not licensed or certified, and **4** are exempt from licensure and not certified. These shouldn't be confused with the records whose `LICENSE_STATUS_DESCRIPTION` is blank or non-ACTIVE. Those are different fields, so the counts answer different questions. Keeping them separate should make it easier for Research to confirm which records qualify as active.
+
+During our Week 2 meeting, Chisom asked how we can distinguish parent and child facilities. `ISFACMAIN` indicates whether a facility is marked as main (`Y`) or non-main (`N`), while `PARENT_FACID` stores the `FACID` of the parent facility it is linked to. This lets us identify those relationships without assuming that every main facility has no parent. In fact, **88 records marked as main still have a `PARENT_FACID`**.
+
+Wenfei asked whether child facilities have their own coordinates and how those coordinates compare with their parents. I found that **2,294 records** have a `PARENT_FACID`, including all **2,206 non-main records** and the **88 main records** mentioned above. All 2,294 have latitude and longitude values. Of those records, **2,292** reference a parent that exists in the dataset; **284** have identical coordinates to the matched parent, while **2,008** have different coordinates. The other **2 parent references** could not be matched to a FACID in this file. These findings address the questions raised by Research about facility relationships and locations. I recommend keeping the parent-child links visible rather than automatically combining child facilities with their parents, since doing so could hide distinct facility records or locations.
+
+## 4. Geographic and HRSA Integration
+
+**Use geographic identifiers to connect datasets, but verify the boundary definitions first.** I was able to compare CDPH facility counts and CDC PLACES obesity estimates at the **county level** by matching their five-digit county FIPS codes. The comparison includes all **58 California counties**. For example, Alpine has no matching CDPH facility records, but that does **not** establish that there are no healthcare services in Alpine County. I found one CDPH record with the Oregon county FIPS code `41015` and kept it in the original data while excluding it from California-specific summaries. This preserves the source record without allowing it to affect California-only results.
+
+Wenfei and Research requested a separate check comparing **2026 TIGER/Line Census tract GEOIDs** with CDC PLACES `LocationID` values for **Los Angeles, Orange, and Riverside** counties. I haven't completed that comparison because I haven't confirmed the required 2026 boundary files in my working files. Once those files are available, I'd compare the identifiers for each county and report how many match and how many are unmatched in either dataset. This matters because a county-level FIPS match does not tell us whether individual Census tract boundaries line up. After confirming compatibility, we could use those boundaries to assign facility coordinates to Census tracts and determine how to populate `geographic_areas`.
+
+For HRSA, `shortage_area_id` is an internally generated key, while `source_designation_id` is intended to preserve the original HRSA designation ID. One designation can cover multiple geographic components, so we need to check the actual files before deciding whether each database row should represent an entire designation or one of its components. Wenfei said he would check the data structure with Tirth. Until that is clarified, I'd keep the current `hrsa_shortage_areas` design preliminary instead of changing it based on assumptions.
+
+## 5. Reporting and Maintenance Recommendations
+
+The Power BI dashboard is useful for exploring where CDPH facilities are listed and how CDC PLACES health estimates vary across Census tracts. However, I would be careful about treating the number of facility records as a direct measure of healthcare access. Some records are linked through parent-child relationships, and having fewer records in a county does not necessarily mean that county is underserved. The county-level health averages in my SQL results are **unweighted averages of Census tract estimates**, not population-weighted county prevalence estimates. CDC PLACES values are model-based estimates rather than direct counts of people with each condition, so those limitations should be clear when interpreting the visualizations.
+
+For the next stage, I'd recommend documenting how to update the Power BI dashboard when new data becomes available, including which source files or database tables need to be refreshed. Saving database backups before schema changes would make it easier to recover if a change causes problems. Since the current PostgreSQL database is local, the team will need to decide whether to use a shared database and how other members can access the data or refresh the report. I would keep the Dataset Registry updated with source versions, validation findings, and any definitions approved by Research and the department lead so future work uses the same information.
+
+## 6. Remaining Decisions and Next Steps
+
+1. **Confirm the active-facility rule (N-13).** Have Research and the department lead decide whether open certified-only facilities count as active, and record the approved definition in the Dataset Registry before publishing a final active-facility total.
+2. **Verify geographic compatibility.** Obtain the relevant 2026 TIGER/Line Census tract identifiers, compare them with CDC PLACES `LocationID` values for Los Angeles, Orange, and Riverside, and report unmatched GEOIDs in both sources before assigning facilities to tracts.
+3. **Confirm the HRSA data structure.** Review the actual HRSA files with Tirth to determine whether designations and geographic components need separate records or tables.
+4. **Prepare for repeatable handoffs.** Keep the import and validation SQL documented, confirm how the team will access PostgreSQL, and establish a clear process for updating the CSV data and refreshing Power BI.
+
+At this point, I think the main database structure and CDPH/CDC PLACES integration are in a good place for a preliminary version. The next priority should be resolving the remaining facility definitions and geographic matching questions so future analyses use consistent, verified data.
